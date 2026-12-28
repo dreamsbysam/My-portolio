@@ -73,8 +73,10 @@ h2 { margin: 0 0 15px; color: var(--text); font: 500 25px/1.2 var(--sans); lette
 .work-heading h2 { margin-bottom: 0; }
 .work-heading p { margin: 0; color: var(--subtle); font: 8px var(--mono); }
 .project-list { margin-top: 20px; border-top: 1px solid var(--line); }
-.project-row { display: grid; grid-template-columns: 27px minmax(0, 1fr) 116px 160px 18px; gap: 12px; align-items: center; padding: 17px 0; border-bottom: 1px solid var(--line); transition: background .2s, padding .2s; }
+.project-row { display: grid; grid-template-columns: 27px 100px minmax(0, 1fr) 110px 150px 18px; gap: 12px; align-items: center; padding: 17px 0; border-bottom: 1px solid var(--line); transition: background .2s, padding .2s; }
 .project-row:hover { padding-right: 8px; padding-left: 8px; background: rgba(155,234,124,.035); }
+.project-thumb { width: 100px; aspect-ratio: 1.62; object-fit: cover; border: 1px solid #303a32; border-radius: 3px; background: #151a16; opacity: .88; transition: opacity .2s; }
+.project-row:hover .project-thumb { opacity: 1; }
 .project-id { align-self: start; padding-top: 2px; color: #5a675c; font: 8px var(--mono); }
 .project-name h3 { margin: 0 0 5px; color: #e4eae3; font: 500 13px var(--sans); letter-spacing: -.02em; }
 .project-name p { max-width: 340px; margin: 0; color: #8b968d; font-size: 9px; line-height: 1.55; }
@@ -105,10 +107,12 @@ h2 { margin: 0 0 15px; color: var(--text); font: 500 25px/1.2 var(--sans); lette
   .intro { margin-top: 35px; }
   .terminal-content { padding: 29px 24px 20px; }
   .content-section { margin-top: 60px; }
-  .project-row { grid-template-columns: 22px minmax(0,1fr) 17px; gap: 9px; padding: 15px 0; }
-  .project-kind { grid-column: 2; grid-row: 2; margin-top: 4px; }
-  .project-url { grid-column: 2; grid-row: 3; }
-  .project-arrow { grid-column: 3; grid-row: 1 / span 3; }
+  .project-row { grid-template-columns: 22px 76px minmax(0,1fr) 17px; gap: 9px; padding: 15px 0; }
+  .project-thumb { grid-column: 2; grid-row: 1 / span 3; width: 76px; aspect-ratio: 1.35; align-self: start; }
+  .project-name { grid-column: 3; grid-row: 1; }
+  .project-kind { grid-column: 3; grid-row: 2; margin-top: 4px; }
+  .project-url { grid-column: 3; grid-row: 3; }
+  .project-arrow { grid-column: 4; grid-row: 1 / span 3; }
   .contact-body { align-items: start; flex-direction: column; }
   .site-footer { grid-template-columns: 1fr auto; row-gap: 11px; padding: 15px 0; }
   .site-footer .brand { grid-column: 1; }
