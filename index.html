@@ -58,26 +58,6 @@
 
       <footer class="site-footer"><a class="brand" href="#top"><span class="prompt-mark">~/</span> samsonaike<span class="cursor">_</span></a><span class="footer-copy">Sam-Eyidara Sonaike <i>·</i> Frontend developer</span><span class="footer-copy">Lagos / Abuja, Nigeria</span><a class="back-top" href="#top">cd ~ ↑</a><span class="copyright">© <span id="year">2026</span></span></footer>
     </div>
-    <script>
-      document.getElementById('year').textContent = new Date().getFullYear();
-
-      const welcome = document.querySelector('.typed-welcome');
-      const welcomeText = welcome.textContent;
-      if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        welcome.textContent = welcomeText;
-      } else {
-        welcome.textContent = '';
-        let letter = 0;
-        const typeNextLetter = () => {
-          letter += 1;
-          welcome.textContent = welcomeText.slice(0, letter);
-          if (letter < welcomeText.length) {
-            const pause = welcomeText[letter - 1] === '.' ? 380 : 38;
-            window.setTimeout(typeNextLetter, pause);
-          }
-        };
-        window.setTimeout(typeNextLetter, 300);
-      }
-    </script>
+    <script src="script.js" defer></script>
   </body>
 </html>
