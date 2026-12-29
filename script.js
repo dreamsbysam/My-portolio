@@ -1,5 +1,37 @@
 document.getElementById('year').textContent = new Date().getFullYear();
 
+const progressBadge = document.querySelector('.scroll-progress');
+const progressValue = document.querySelector('.progress-value');
+const progressFill = document.querySelector('.progress-fill');
+
+if (progressBadge && progressValue && progressFill) {
+  let progressUpdateQueued = false;
+
+  const updateScrollProgress = () => {
+    const scrollableHeight = document.documentElement.scrollHeight - window.innerHeight;
+    const progress = scrollableHeight > 0
+      ? Math.round((window.scrollY / scrollableHeight) * 100)
+      : 0;
+    const percent = Math.max(0, Math.min(100, progress));
+
+    progressValue.textContent = `${percent}%`;
+    progressBadge.setAttribute('aria-valuenow', String(percent));
+    progressFill.style.width = `${percent}%`;
+    progressUpdateQueued = false;
+  };
+
+  const queueScrollProgressUpdate = () => {
+    if (progressUpdateQueued) return;
+    progressUpdateQueued = true;
+    window.requestAnimationFrame(updateScrollProgress);
+  };
+
+  window.addEventListener('scroll', queueScrollProgressUpdate, { passive: true });
+  window.addEventListener('resize', queueScrollProgressUpdate);
+  window.addEventListener('load', queueScrollProgressUpdate, { once: true });
+  updateScrollProgress();
+}
+
 const welcome = document.querySelector('.typed-welcome');
 const welcomeText = welcome.textContent;
 const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;

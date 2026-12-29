@@ -118,12 +118,18 @@ h2 { margin: 0 0 15px; color: var(--text); font: 500 29px/1.2 var(--sans); lette
 .footer-copy i { color: var(--green); font-style: normal; }
 .back-top { justify-self: end; }
 .copyright { justify-self: end; }
+.scroll-progress { position: fixed; z-index: 10; right: max(14px, calc((100vw - 860px) / 2)); bottom: 18px; display: grid; grid-template-columns: 1fr auto; align-items: center; gap: 5px 12px; width: 104px; padding: 9px 10px; border: 1px solid #354137; border-radius: 4px; background: rgba(18,23,19,.94); box-shadow: 0 8px 24px rgba(0,0,0,.25); pointer-events: none; }
+.progress-label { color: var(--subtle); font: 8px var(--mono); letter-spacing: .06em; }
+.progress-value { color: var(--green); font: 11px var(--mono); font-variant-numeric: tabular-nums; }
+.progress-track { grid-column: 1 / -1; height: 2px; overflow: hidden; background: #29322b; }
+.progress-fill { display: block; width: 0; height: 100%; background: var(--green); transition: width .08s linear; }
 @media (max-width: 700px) {
   .site-wrap { width: min(580px, calc(100% - 34px)); }
   .site-header { height: 66px; }
   .header-location { display: none; }
   .site-header nav { gap: 17px; }
   .site-header nav a { font-size: 11px; }
+  .scroll-progress { right: 10px; bottom: 10px; width: 92px; padding: 7px 8px; }
   .intro { margin-top: 35px; }
   .terminal-content { padding: 29px 24px 20px; }
   .content-section { margin-top: 60px; }
@@ -152,5 +158,6 @@ h2 { margin: 0 0 15px; color: var(--text); font: 500 29px/1.2 var(--sans); lette
   html { scroll-behavior: auto; }
   .cursor, .type-cursor { animation: none; }
   .contact-link, .email-link { animation: none; }
+  .progress-fill { transition: none; }
   *, *::before, *::after { transition-duration: .01ms !important; }
 }
